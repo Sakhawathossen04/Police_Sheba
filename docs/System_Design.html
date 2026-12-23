@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="bn">
+<meta charset="utf-8">
+<title>পুলিশ সেবা • সিস্টেম ডিজাইন</title>
+<style>
+@font-face{font-family:Noto;src:url('../public/assets/NotoSansBengali-Regular.ttf')}
+@font-face{font-family:Noto;src:url('../public/assets/NotoSansBengali-Bold.ttf');font-weight:700}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#deebe7;font:15px/1.53 Noto,sans-serif;color:#193932;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+article{margin:10px auto;position:relative;padding:50px 53px 58px;width:210mm;height:297mm;background:#fff;break-after:page}
+article:last-child{break-after:auto}
+@media print{article{margin:0}}
+header,footer{display:flex;align-items:center;justify-content:space-between}
+header{border-bottom:1px solid #bad6cc;padding-bottom:16px;font-size:18px;color:#005844;font-weight:bold}
+header img{height:30px;vertical-align:middle;margin-right:9px}
+footer{position:absolute;bottom:30px;left:53px;right:53px;padding-top:13px;border-top:1px solid #c7d8d1}
+header span:last-child,footer,.tag{font:700 11px/1.45 Arial,sans-serif;letter-spacing:1.35px;color:#286553}
+h1{font-size:34px;line-height:1.3;margin:27px 0 8px;color:#004838;letter-spacing:-.45px}
+h2{font-size:21px;line-height:1.4;margin:24px 0 10px}
+p{margin:0 0 16px;line-height:1.6;color:#426059}
+.flow{background:#f1f7f4;border:1px solid #d6e8de;padding:19px;border-radius:17px}
+.row{display:grid;grid-template-columns:1fr 52px 1fr;align-items:stretch}
+.box{padding:13px 16px;border:1px solid #bfdbcf;border-radius:10px;background:white;line-height:1.5;font-size:14px;color:#3b5750}
+.box strong{display:block;color:#005b46;font-size:17px;margin:0 0 4px}
+.dark{background:#005742;border-color:#005742;color:#e4fbef}
+.dark strong{color:white}
+.arrow{display:flex;align-items:center;justify-content:center;color:#00674c;font:23px Arial}
+.down{height:33px}
+.tag{margin:0 0 12px;color:#377365}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
+th,td{border-bottom:1px solid #d3e4dd;padding:11px 10px;vertical-align:top}
+th{background:#e7f3ed;font-weight:bold;color:#004e3b}
+td:first-child{width:29%;font-weight:700;color:#005743}
+code{font:13px Consolas,monospace;color:#055542}
+.note{margin-top:20px;padding:13px 17px;background:#fff6e9;border-left:4px solid #bd721d;font-size:14px;color:#5c441d}
+.step{display:grid;grid-template-columns:34px 1fr;gap:15px;align-items:start;margin-bottom:11px}
+.step:last-child{margin-bottom:0}
+.step b{background:#006849;color:white;text-align:center;line-height:33px;border-radius:50%;height:33px;width:33px}
+.step strong{font-size:16px;display:block;margin-bottom:3px;color:#004737}
+.step div{font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+article:last-of-type h2{margin-top:17px}article:last-of-type .note{margin-top:15px}article:last-of-type td{padding-block:9px}
+</style>
+<article>
+<header><span><img src="../public/assets/mark.svg" alt="">পুলিশ সেবা</span><span>SYSTEM DESIGN &nbsp; / &nbsp; 01</span></header>
+<h1>ওয়েবসাইট যেভাবে চলে</h1>
+<p>সেবার তালিকা, অনুসন্ধান ও জিডির অনুশীলন ব্যবহারকারীর ব্রাউজারেই চলে। Vercel থেকে ব্রাউজার শুধু পৃষ্ঠা, কোড, ছবি ও ফন্ট নেয়।</p>
+<div class="flow">
+<div class="tag">DELIVERY &nbsp; / &nbsp; GITHUB TO BROWSER</div>
+<div class="row">
+<div class="box"><strong>GitHub · main</strong>কোড থাকে public/ ফোল্ডারে। নকশা, নথি ও পরীক্ষার ফাইল আলাদা থাকে।</div>
+<div class="arrow">→</div>
+<div class="box"><strong>Vercel</strong>vercel.json অনুযায়ী শুধু public/ ফোল্ডার থেকে ওয়েবসাইট প্রকাশ করে।</div>
+</div>
+<div class="row"><span></span><span></span><div class="arrow down">↓</div></div>
+<div class="box dark"><strong>ব্রাউজার · index.html ও app.js</strong>ঠিকানায় #gd বা #services বদলালে একই পৃষ্ঠায় সংশ্লিষ্ট অংশ দেখায়। ফর্ম, মেনু, ভাষা ও সার্চের কাজ এখানেই হয়।</div>
+<div class="row"><div class="arrow down">↓</div><span></span><div class="arrow down">↓</div></div>
+<div class="row">
+<div class="box"><strong>সেবা ও কনটেন্ট</strong>data.js-এ ৩৩টি সেবা ও ৭টি বিভাগ। photos.js ও icons.js-এ ছবি ও আইকনের তথ্য।</div>
+<div></div>
+<div class="box"><strong>নকশা ও প্রদর্শন</strong>style.css ও assets/ থেকে বিন্যাস, রং, ছবি, বাংলা ফন্ট ও অ্যানিমেশন আসে।</div>
+</div>
+</div>
+<h2>কোন তথ্য কোথায় থাকে</h2>
+<table>
+<tr><th>অবস্থান</th><th>ব্যবহার ও মেয়াদ</th></tr>
+<tr><td>ব্রাউজারের মেমোরি</td><td>জিডির নমুনা বিবরণ, ফাইলের নাম ও তৈরি কোড পৃষ্ঠা রিলোড করলে মুছে যায়।</td></tr>
+<tr><td>localStorage</td><td>ভাষা, বুকমার্ক ও প্রদর্শনের পছন্দ একই ব্রাউজারে থাকে। সাইটের ডেটা মুছলে সেগুলোও সরে যায়।</td></tr>
+<tr><td>বাইরের সেবা</td><td>সরকারি পোর্টাল, ম্যাপ বা ফোনের লিংক খুললে সংশ্লিষ্ট সেবায় যেতে হয়। ডেমোর জিডি সেখানে পাঠানো হয় না।</td></tr>
+</table>
+<div class="note"><strong>ব্যবহারের সীমা</strong> &nbsp; এই প্রোটোটাইপে কোনো সরকারি রেকর্ড, পরিচয় যাচাই, পেমেন্ট বা আবেদন গ্রহণের সার্ভার নেই। অনুশীলনে কাল্পনিক তথ্য ব্যবহার করুন।</div>
+<footer><span>POLICE SHEBA &nbsp; / &nbsp; BANGLADESH</span><span>ARCHITECTURE &nbsp; · &nbsp; 01 / 02</span></footer>
+</article>
+<article>
+<header><span><img src="../public/assets/mark.svg" alt="">পুলিশ সেবা</span><span>SYSTEM DESIGN &nbsp; / &nbsp; 02</span></header>
+<h1>অনলাইন জিডির নমুনা প্রবাহ</h1>
+<p>হোমপেজ থেকে অনলাইন জিডি বেছে নিন। একই স্ক্রিনে তিনটি ধাপ পেরিয়ে একটি নমুনা রসিদ পাওয়া যায়। তথ্য সংশোধনের জন্য আগের ধাপে ফেরা যায়।</p>
+<div class="flow">
+<div class="step"><b>১</b><div><strong>ঘটনার ধরন &nbsp; · &nbsp; #gd</strong>তিনটি বিকল্পের একটি নির্বাচন করুন। নির্বাচিত ধরন অনুযায়ী পরের ধাপের শিরোনাম বদলায়।</div></div>
+<div class="step"><b>২</b><div><strong>বিবরণ ও যাচাই</strong>বিভাগ, তারিখ, স্থান ও বিবরণ দিন। ফাইল ঐচ্ছিক। ব্রাউজার JPG, PNG বা PDF-এর ধরন ও ৫ এমবি সীমা পরীক্ষা করে। আপলোড হয় না।</div></div>
+<div class="step"><b>৩</b><div><strong>পর্যালোচনা ও সম্মতি</strong>তথ্য ভুল হলে পেছনে গিয়ে সংশোধন করুন। সম্মতি দেওয়া হলে নমুনা রসিদ তৈরির বোতাম কাজ করে।</div></div>
+<div class="step"><b>✓</b><div><strong>নমুনা রসিদ &nbsp; · &nbsp; #track</strong>সদ্য তৈরি কোড বা DEMO-1024 দিয়ে নমুনা অবস্থা দেখুন। অন্য কোড দিলে অমিলের বার্তা দেখায়।</div></div>
+</div>
+<h2>পরিবর্তন করার সময়</h2>
+<div class="two">
+<div class="box"><strong>সেবা যোগ করলে</strong>public/data.js-এ নিজস্ব আইডি ও দুই ভাষার নাম দিন। সার্চ, ফিল্টার ও নতুন রুটের লিংক পরীক্ষা করুন।</div>
+<div class="box"><strong>নকশা বদলালে</strong>design/figma-তে ফ্রেম হালনাগাদ করুন। হোম ও জিডির ডেস্কটপ এবং মোবাইল সংস্করণ মিলিয়ে চার পৃষ্ঠার PDF বানান।</div>
+</div>
+<h2>প্রকাশের আগে ও পরে</h2>
+<table>
+<tr><td>স্থানীয় পরীক্ষা</td><td><code>python qa/check.py</code> চালিয়ে ২ ভাষা, ৫ প্রস্থ, ৪৭ রুট ও মোবাইলের ৩৩টি সেবা কার্ড পরীক্ষা করুন।</td></tr>
+<tr><td>ডিপ্লয়মেন্ট</td><td>অনুমোদিত পরিবর্তন main শাখায় পাঠান। Vercel-এ প্রকাশিত কমিট ও GitHub-এর কমিট মিলিয়ে দেখুন।</td></tr>
+<tr><td>লাইভ যাচাই</td><td>হোম, #gd ও #services খুলে রিফ্রেশ করুন। বাংলা ফন্ট, ছবি, ফর্ম ও মোবাইলের মেনু পরীক্ষা করুন।</td></tr>
+</table>
+<div class="note"><strong>নথি সংরক্ষণ</strong> &nbsp; নতুন রিপোর্ট docs/ ফোল্ডারে রাখুন। GitHub রিপোজিটরি উন্মুক্ত, তাই ব্যক্তিগত তথ্য, বাস্তব অভিযোগ বা গোপন চাবি কোনো ফোল্ডারেই রাখবেন না।</div>
+<footer><span>POLICE SHEBA &nbsp; / &nbsp; BANGLADESH</span><span>USER FLOW &nbsp; · &nbsp; 02 / 02</span></footer>
+</article>
+</html>

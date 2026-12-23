@@ -1,0 +1,94 @@
+[
+  {
+    "name": "01-Home-Desktop",
+    "w": 1440,
+    "h": 2393,
+    "bytes": 2548223,
+    "expected": {
+      "rect": 53,
+      "text": 97,
+      "svg": 54,
+      "image": 5
+    },
+    "read": {
+      "FRAME": 65,
+      "CANVAS": 1,
+      "RECTANGLE": 58,
+      "TEXT": 97,
+      "VECTOR": 129
+    },
+    "images": 5,
+    "vectorWarnings": 0,
+    "bengali": 96,
+    "shaped": 97
+  },
+  {
+    "name": "02-Home-Mobile",
+    "w": 390,
+    "h": 3149,
+    "bytes": 2226955,
+    "expected": {
+      "rect": 51,
+      "text": 93,
+      "svg": 44,
+      "image": 5
+    },
+    "read": {
+      "FRAME": 55,
+      "CANVAS": 1,
+      "RECTANGLE": 56,
+      "TEXT": 93,
+      "VECTOR": 120
+    },
+    "images": 5,
+    "vectorWarnings": 0,
+    "bengali": 92,
+    "shaped": 93
+  },
+  {
+    "name": "03-Online-GD-Desktop",
+    "w": 1440,
+    "h": 1682,
+    "bytes": 242255,
+    "expected": {
+      "rect": 34,
+      "text": 69,
+      "svg": 31,
+      "image": 1
+    },
+    "read": {
+      "FRAME": 40,
+      "CANVAS": 1,
+      "RECTANGLE": 35,
+      "TEXT": 69,
+      "VECTOR": 83
+    },
+    "images": 1,
+    "vectorWarnings": 0,
+    "bengali": 68,
+    "shaped": 69
+  },
+  {
+    "name": "04-Online-GD-Mobile",
+    "w": 390,
+    "h": 2220,
+    "bytes": 147948,
+    "expected": {
+      "rect": 33,
+      "text": 68,
+      "svg": 33,
+      "image": 1
+    },
+    "read": {
+      "FRAME": 42,
+      "CANVAS": 1,
+      "RECTANGLE": 34,
+      "TEXT": 68,
+      "VECTOR": 94
+    },
+    "images": 1,
+    "vectorWarnings": 0,
+    "bengali": 67,
+    "shaped": 68
+  }
+]
