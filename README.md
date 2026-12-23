@@ -1,5 +1,7 @@
 # Police_Sheba
 
+[লাইভ ওয়েবসাইট](https://police-sheba.vercel.app/) · [অনলাইন জিডি ডেমো](https://police-sheba.vercel.app/#gd) · [GitHub](https://github.com/Sakhawathossen04/Police_Sheba)
+
 **পুলিশ সেবা** বাংলাদেশের নাগরিকদের জন্য বাংলা ও ইংরেজিতে তৈরি একটি ইন্টারঅ্যাকটিভ নকশা প্রোটোটাইপ। হোম থেকে সেবা খুঁজে নমুনা জিডি তৈরি ও তার অবস্থা দেখা যায়। এটি সরকারি পোর্টাল নয়। এখানে কোনো অভিযোগ, পেমেন্ট বা ফাইল সরকারি সিস্টেমে যায় না।
 
 [চারটি UI ডিজাইন](design/Police_Sheba_4_Designs.pdf) · [সিস্টেম ডিজাইন](docs/System_Design.pdf) · [সম্পাদনাযোগ্য ফ্রেম](design/figma/) · [পরীক্ষার ফল](qa/)
