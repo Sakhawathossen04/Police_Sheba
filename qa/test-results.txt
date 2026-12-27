@@ -1,0 +1,12 @@
+320 False 47
+320 True 47
+390 False 47
+390 True 47
+768 False 47
+768 True 47
+1024 False 47
+1024 True 47
+1440 False 47
+1440 True 47
+Total 528 failed 0 errors []
+Mobile links verified 33

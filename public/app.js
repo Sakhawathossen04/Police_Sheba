@@ -14,10 +14,10 @@ const ext=(url,label,cls='')=>`<a href="${url}" target="_blank" rel="noopener no
 const photo=(n,cl='')=>`<img class="${cl}" src="assets/${n}.webp" alt="${nameOf(photos.find(p=>p.name===n))}">`;
 const service=id=>services.find(x=>x.id===id);
 const brand=()=>go('home',`<img src="assets/mark.svg" width="43" height="50" alt=""><span>${t('পুলিশ সেবা','Police Services')}<small>${t('বাংলাদেশ','Bangladesh')}</small></span>`,'brand');
-const slides=[['assembly','কীভাবে সাহায্য করতে পারি?','How can we help you?','জাতীয় সংসদ ভবন, ঢাকা','National Parliament, Dhaka'],['memorial','সবার জন্য নিরাপদ বাংলাদেশ','A safer Bangladesh for all','জাতীয় স্মৃতিসৌধ, সাভার','National Martyrs’ Memorial, Savar'],['padma','নিরাপদ হোক প্রতিটি যাত্রা','Safety on every journey','পদ্মা সেতু','Padma Bridge'],['minar','নিজের ভাষায় খুঁজুন সেবা','Find help in your language','কেন্দ্রীয় শহীদ মিনার, ঢাকা','Central Shaheed Minar, Dhaka']];
+const slides=[['assembly','কীভাবে সাহায্য করতে পারি?','How can we help you?','সুরক্ষার প্রতীক','Guardian'],['memorial','সবার জন্য নিরাপদ বাংলাদেশ','A safer Bangladesh for all','জাতীয় স্মৃতিসৌধ, সাভার','National Martyrs’ Memorial, Savar'],['padma','নিরাপদ হোক প্রতিটি যাত্রা','Safety on every journey','পদ্মা সেতু','Padma Bridge'],['minar','নিজের ভাষায় খুঁজুন সেবা','Find help in your language','কেন্দ্রীয় শহীদ মিনার, ঢাকা','Central Shaheed Minar, Dhaka']];
 const paths=[['home','হোম','Home','house'],['services','সকল সেবা','All services','layout-grid'],['track','আবেদনের অবস্থা','Track request','scan-search'],['station','থানা খুঁজুন','Find a station','map-pin'],['info','তথ্যকেন্দ্র','Information','book-open'],['contact','যোগাযোগ','Contact','phone']];
 function header(page){
- return `<header><div class="utility"><div class="wrap row"><span class="prototype"><i></i>${t('নকশা প্রোটোটাইপ • সরকারি ওয়েবসাইট নয়','Design prototype • Unofficial')}</span><div class="row tools">${btn('access',t('সহজ ব্যবহার','Accessibility'),'plain','accessibility')}${btn('lang',t('English','বাংলা'),'plain','languages')}</div></div></div>
+ return `<header><div class="utility"><div class="wrap row"><span class="prototype"><i></i>${t('ডেমো • সরকারি ওয়েবসাইট নয়','Design prototype • Unofficial')}</span><div class="row tools">${btn('access',t('সহজ ব্যবহার','Accessibility'),'plain','accessibility')}${btn('lang',t('English','বাংলা'),'plain','languages')}</div></div></div>
  <div class="wrap row navbar">${brand()}<nav aria-label="${t('মূল মেনু','Main menu')}">${paths.slice(0,5).map(([k,b,e])=>go(k,t(b,e),page===k?'active':'')).join('')}</nav>
  <div class="row head-actions">${icoBtn('search','search',t('খুঁজুন','Search'))}${btn('saved',t('আমার সেবা','My services'),'savedbtn','bookmark')}${btn('urgent',t('জরুরি ৯৯৯','SOS 999'),'emergency','phone-call')}${icoBtn('menu','menu',t('মেনু','Menu'))}</div></div></header>`;
 }
@@ -30,19 +30,26 @@ function footer(){
 }
 const labels={about:['আমাদের পরিচিতি','About this design'],data:['উন্মুক্ত তথ্য','Open data'],media:['মিডিয়া ও উদ্যোগ','Media & activities'],contact:['যোগাযোগ','Contact'],faq:['সাধারণ প্রশ্ন','Common questions'],privacy:['গোপনীয়তা ও শর্ত','Privacy & terms'],credits:['ছবির স্বীকৃতি','Image credits'],sitemap:['সাইটম্যাপ','Site map'],info:['তথ্যকেন্দ্র','Information'],services:['সকল সেবা','All services'],laws:['আইন ও নীতিমালা','Laws & policies'],guide:['ব্যবহার নির্দেশিকা','How to use'],gallery:['ছবিঘর','Photo gallery'],home:['হোম','Home']};
 function label(k){return service(k)?nameOf(service(k)):labels[k]?t(...labels[k]):k}
-function searchBox(value='',inline=false){return `<form class="searchbox" data-form="${inline?'filter':'search'}" role="search">${icon('search',24)}<input autocomplete="off" type="search" aria-label="${t('সেবা খুঁজুন','Search services')}" placeholder="${t('সেবার নাম বা সমস্যাটি লিখুন','Type a service or describe your issue')}" value="${esc(value)}" name="q"><button class="primary" aria-label="${t('খুঁজুন','Search')}">${t('খুঁজুন','Search')}${icon('arrow-right',19)}</button><div class="results" hidden></div></form>`}
+function searchBox(value='',inline=false){return `<form class="searchbox" data-form="${inline?'filter':'search'}" role="search">${icon('search',24)}<input autocomplete="off" type="search" aria-label="${t('সেবা খুঁজুন','Search services')}" placeholder="${t('কোন সেবা খুঁজছেন?','Type a service or describe your issue')}" value="${esc(value)}" name="q"><button class="primary" aria-label="${t('খুঁজুন','Search')}">${t('খুঁজুন','Search')}${icon('arrow-right',19)}</button><div class="results" hidden></div></form>`}
 function tile(n){
  const [ico,b,e,desc,sub]=[
  ['file-pen-line','রিপোর্ট করুন','Make a report','জিডি ও অভিযোগ','GD & complaints'],['file-badge','সনদ ও অনুমতি','Certificates','ক্লিয়ারেন্স ও যাচাই','Permits & checks'],['scan-search','অনুসন্ধান করুন','Inquiries','অবস্থা ও জরিমানা','Status & fines'],['life-buoy','সহায়তা নিন','Get support','সুরক্ষা ও হেল্পলাইন','Safety & helplines'],['layout-grid','সকল সেবা','All services','সেবা তালিকা দেখুন','Browse the list']][n];
- let c=`<span class="tileico">${icon(ico,31)}</span><span><strong>${t(b,e)}</strong><small>${t(desc,sub)}</small></span>${icon('chevron-right',17)}`;
+ let c=`<span class="tileico"><img src="assets/art0${n+2}.webp" alt="">${icon(ico,31)}</span><span><strong>${t(b,e)}</strong><small>${t(desc,sub)}</small></span>${icon('arrow-up-right',19)}`;
  return n===4?go('services',c,'tile last'):btn('group',c,'tile','',n)
 }
-function slideText(){let [pic,b,e,loc,el]=slides[slide];return `<h1>${t(b,e)}</h1><p>${t('পুলিশের সেবা খুঁজুন, প্রক্রিয়া জানুন ও প্রয়োজনীয় সহায়তা নিন।','Search police services, explore the steps and find support.')}</p>`}
-function hero(){return `<section class="hero" aria-label="${t('সেবা অনুসন্ধান','Service search')}"><div class="scenes">${slides.map(([n],i)=>photo(n,'scene '+(i===slide?'on':''))).join('')}</div><div class="shade"></div><div class="wrap hero-inner">
+function slideText(){
+ const copy=[[['কীভাবে সাহায্য','করতে পারি?'],['How can we','help you?']],[['নিরাপদ থাকুন,','সচেতন থাকুন।'],['Stay safe,','stay aware.']],[['নিরাপদ হোক','প্রতিটি যাত্রা।'],['Safe travels','for everyone.']],[['নিজের ভাষায়','খুঁজুন সেবা।'],['Find help in','your language.']]][slide][en?1:0];
+ return `<h1><span>${copy[0]}</span> <span>${copy[1]}</span></h1><p>${t('জিডি, ক্লিয়ারেন্স ও জরুরি সহায়তা এক জায়গায়।','Find reports, clearances and emergency help in one place.')}</p>`
+}
+const atmosphere=k=>`<picture class="sky"><source media="(max-width:760px)" srcset="assets/${k?'small':'mobile'}.webp"><img src="assets/${k?'diary':'horizon'}.webp" alt=""></picture>`;
+function hero(){return `<section class="hero" aria-label="${t('সেবা অনুসন্ধান','Service search')}">${atmosphere(false)}<div class="scenes">${slides.map(([n],i)=>i===0?`<div class="scene ${i===slide?'on':''}"></div>`:photo(n,'scene '+(i===slide?'on':''))).join('')}</div>
+<div class="wrap hero-inner">
+ <button type="button" class="crest" aria-label="${t('থ্রিডি প্রতীক ঘুরিয়ে দেখুন','Rotate 3D emblem')}" title="${t('ঘুরিয়ে দেখুন','Rotate emblem')}" ${slide?'hidden':''}><img src="assets/art01.webp" alt="${t('স্মৃতিসৌধ ও লাল সূর্যখচিত সবুজ ঢাল','Jade shield with a red sun and the National Martyrs’ Memorial')}"></button>
+ <div class="kicker"><i></i>${t('নাগরিক সেবা','CITIZEN SERVICES')}</div>
  <div class="herotext">${slideText()}</div>${searchBox()}
- <div class="picks"><span>${t('দ্রুত খুঁজুন','Try')}</span>${['gd','pcc','cyber'].map(k=>go(k,label(k))).join('')}</div>
+ <div class="picks"><span>${t('দ্রুত সেবা','Try')}</span>${['gd','pcc','cyber'].map(k=>go(k,label(k))).join('')}</div>
  <div class="row hero-end"><div class="row slidebar">${icoBtn('slide','chevron-left',t('আগের ছবি','Previous'),'-1')}${slides.map((s,n)=>`<button data-action="scene" data-arg="${n}" aria-label="${t('ছবি ','Scene ')+num(n+1)}" aria-pressed="${slide===n}"><i></i></button>`).join('')}${icoBtn('slide','chevron-right',t('পরের ছবি','Next'),'1')}${icoBtn('pause',paused?'play':'pause',paused?t('চালান','Play'):t('থামান','Pause'))}</div>
- <span class="caption">${icon('map-pin',16)}<span>${t(...slides[slide].slice(3))}</span></span></div></div></section>`}
+ <span class="caption" hidden>${icon('map-pin',16)}<span>${t(...slides[slide].slice(3))}</span></span></div></div></section>`}
 function card(s){const liked=saved.includes(s.id);return `<article class="card"><a href="#${s.id}"><span class="sicon">${icon(s.icon,26)}</span><span class="ctext"><strong>${nameOf(s)}</strong><small>${t(s.hint,s.help)}</small></span>${icon('arrow-up-right',19)}</a>${icoBtn('star',liked?'bookmark-check':'bookmark',(liked?t('বাদ দিন','Unsave'):t('সংরক্ষণ','Save'))+' '+nameOf(s),s.id,liked?'liked':'')}</article>`}
 function audience(){return `<div class="tabs" role="group" aria-label="${t('সেবাগ্রহীতা','Audience')}">${audiences.map(([b,e],i)=>`<button type="button" data-action="who" data-arg="${i}" aria-pressed="${who===i}">${t(b,e)}</button>`).join('')}</div>`}
 function visible(list){let terms=query.toLowerCase().trim().normalize('NFC').split(/\s+/);return list.filter(s=>(!who||s.who.includes(String(who)))&&(cat===-1||cat===s.cat)&&terms.every(w=>words(s).includes(w)))}
@@ -53,7 +60,7 @@ function home(){return `${hero()}<div class="wrap tiles">${[0,1,2,3,4].map(tile)
  <section class="wrap feature"><div class="portrait">${photo('friends')}</div><div class="featuretext"><span class="overline">${icon('users-round',18)}${t('কমিউনিটি পুলিশিং','Community policing')}</span><h2>${t('নিরাপদ এলাকা গড়ি একসাথে','Make your neighbourhood safer')}</h2><p>${t('স্থানীয় থানার সঙ্গে যোগাযোগ করুন। আপনার এলাকার নিরাপত্তা নিয়ে মতামত জানান।','Contact a local police station and share your neighbourhood safety concerns.')}</p>${go('station',t('থানা খুঁজুন','Find a station')+icon('arrow-right',18),'primary')}</div></section>
  <section class="wrap extras"><div class="row sectionhead"><h2>${t('নাগরিক নির্দেশিকা','Citizen guides')}</h2>${go('media',t('সব দেখুন','View all')+icon('arrow-right',18),'textlink')}</div><div class="guides">${stories.slice(0,3).map(story).join('')}</div></section>${hotstrip()}`}
 function hotstrip(){return `<section class="hotstrip"><div class="wrap row"><strong>${icon('phone-call')}${t('গুরুত্বপূর্ণ নম্বর','Helplines')}</strong>${numbers.slice(0,3).map(([n,b,e])=>btn('call',`<b>${num(n)}</b> ${t(b,e)}`,'plain','',n)).join('')}${btn('urgent',t('সব নম্বর','All numbers')+icon('chevron-right',16),'plain')}</div></section>`}
-function title(k,sub='',pic='parliament'){return `<div class="pagehero">${photo(pic)}<div class="wrap"><div class="crumb">${go('home',label('home'))}${icon('chevron-right',15)}${service(k)?go('services',label('services'))+icon('chevron-right',15):''}${label(k)}</div><h1>${label(k)}</h1>${sub?`<p>${sub}</p>`:''}</div></div>`}
+function title(k,sub='',pic='parliament'){return `<div class="pagehero ${k==='gd'?'diary':''}">${k==='gd'?atmosphere(true):photo(pic)}<div class="wrap">${k==='gd'?'<img class="diary3" src="assets/art02.webp" alt="">':''}<div class="crumb">${go('home',label('home'))}${icon('chevron-right',15)}${service(k)?go('services',label('services'))+icon('chevron-right',15):''}${label(k)}</div><h1>${label(k)}</h1>${sub?`<p>${sub}</p>`:''}</div></div>`}
 function listHTML(){let a=visible(services);return `<div class="row listhead"><h2>${cat<0?label('services'):t(groups[cat][1],groups[cat][2])} <span class="count">${num(a.length)}</span></h2>${btn('reset',t('ফিল্টার মুছুন','Clear filters'),'textlink','rotate-ccw')}</div><div class="cards">${a.map(card).join('')||`<p class="empty">${t('সেবা পাওয়া যায়নি। অন্য শব্দ লিখুন বা ফিল্টার মুছুন।','No matches. Try another keyword or clear the filters.')}</p>`}</div>`}
 function directory(){return title('services',t('বিভাগ বা সেবাগ্রহীতা বেছে নিন।','Choose a category or audience.'))+`<div class="wrap layout catalog"><aside class="box side"><h3>${t('সেবার বিভাগ','Service categories')}</h3>${[['grid-2x2','সকল বিভাগ','All categories'],...groups].map(([ic,b,e],i)=>btn('cat',t(b,e),cat===i-1?'selected':'',ic,i-1)).join('')}</aside><div class="directory">${searchBox(query,true)}${audience()}<div id="list" aria-live="polite">${listHTML()}</div></div></div>`}
 const options=[['lost','search','কিছু হারিয়েছি','I lost something','মোবাইল, কাগজপত্র বা অন্য জিনিস','A phone, documents or other property'],['found','package-check','কিছু পেয়েছি','I found something','অন্য কারও হারানো জিনিস','Someone else’s lost belongings'],['other','clipboard-pen-line','অন্যান্য ঘটনা','Other incident','অন্য কোনো বিষয়ে তথ্য জানাতে চাই','I need to describe another incident']];
@@ -132,9 +139,31 @@ function changeScene(n){
  if(!$('.hero'))return;
  $$('.scene').forEach((x,i)=>x.classList.toggle('on',i===slide));
  $$('.slidebar [data-action=scene]').forEach((b,i)=>b.setAttribute('aria-pressed',i===slide));
- $('.herotext').innerHTML=slideText();$('.caption span').textContent=t(...slides[slide].slice(3))
+ $('.crest').hidden=slide!==0;$('.herotext').innerHTML=slideText();$('.caption span').textContent=t(...slides[slide].slice(3))
 }
-function startClock(){clearInterval(clock);if(!paused&&route()==='home')clock=setInterval(()=>{if(!document.hidden&&!modal.open&&!$('.hero:focus-within')&&!$('.hero:hover'))changeScene(slide+1)},8500)}
+// Blender turntable frames load only after direct interaction.
+function wireTurn(){
+ const button=$('.crest'),target=button.querySelector('img'),frames=new Map();let pos=0,to=0,raf=0,last=0;
+ function resolve(i){
+   if(!frames.has(i)){const im=new Image();im.src=i?'assets/spin/turn-'+String(i).padStart(2,'0')+'.webp':'assets/art01.webp';frames.set(i,im)}
+   return frames.get(i)
+ }
+ function run(t){
+   if(!button.isConnected||button.hidden){raf=0;return}
+   const inc=motion?to-pos:Math.sign(to-pos),n=pos+inc,asset=resolve(n);
+   if(!motion)for(let i=1;i<=5 && i<Math.abs(to-pos);i++)resolve(n+i*inc);
+   if(t-last>35 && asset.complete){if(asset.naturalWidth)target.src=asset.src;pos=n;last=t}
+   raf=pos!==to?requestAnimationFrame(run):0
+ }
+ function show(n){to=n;if(!raf)raf=requestAnimationFrame(run)}
+ button.addEventListener('click',()=>{show(to===30?0:30)});
+ button.addEventListener('pointermove',e=>{
+   if(e.pointerType!=='mouse'||motion)return;const r=button.getBoundingClientRect();
+   show(Math.round(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*30))
+ });
+ button.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!motion)show(0)})
+}
+function startClock(){clearInterval(clock);if(!paused&&route()==='home')clock=setInterval(()=>{if(!document.hidden&&!modal.open&&!$('.hero:focus-within')&&!$('.hero:hover'))changeScene(slide+1)},17500)}
 function prefs(){
  document.documentElement.lang=en?'en':'bn';document.body.className=[big?'big':'',contrast?'contrast':'',motion?'reduce':'',simple?'simple':''].join(' ');
 }
@@ -145,7 +174,7 @@ function render(top=true){
  document.title=label(k)+' · '+t('পুলিশ সেবা | ডেমো','Police Services | Demo');
  let html=k==='home'?home():k==='services'?directory():k==='gd'?gd():k==='station'?stations():k==='track'?tracker():service(k)?detail(service(k)):info(k);
  root.innerHTML=header(k)+`<main id="main" tabindex="-1">${html}</main>`+footer();
- $('#skip').textContent=t('মূল অংশে যান','Skip to content');startClock();
+ if(k==='home')wireTurn();$('#skip').textContent=t('মূল অংশে যান','Skip to content');startClock();
  if(top){window.scrollTo({top:0,behavior:'instant'});$('#main').focus({preventScroll:true})}
 }
 function menuLink(k){return go(k,label(k)+icon('chevron-right',18),'mlink',service(k)?.icon||paths.find(p=>p[0]===k)?.[3]||'arrow-up-right')}
