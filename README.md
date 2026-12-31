@@ -1,4 +1,4 @@
-# পুলিশ সেবা • 3D..
+# পুলিশ সেবা •
 
 [লাইভ ওয়েবসাইট](https://police-sheba.vercel.app/) · [অনলাইন জিডি](https://police-sheba.vercel.app/#gd) · [সকল সেবা](https://police-sheba.vercel.app/#services)
 
